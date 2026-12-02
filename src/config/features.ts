@@ -12,6 +12,11 @@ export const FEATURES = {
   support: false,
   /** Grocery-store sponsored lines. */
   sponsors: false,
+  /**
+   * Any connection to Supabase (dish-name logging, anonymous counts, approved library recipes).
+   * Off for the store build, so it truly collects no data ("Data Not Collected"), even if keys are set by mistake.
+   */
+  cloud: false,
   /** AI recipe ideas and photo scan. Both need an Anthropic key behind a Supabase function. */
   ai: false,
 } as const;
