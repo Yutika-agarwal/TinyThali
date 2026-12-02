@@ -1,20 +1,20 @@
 /**
- * "This week" kid-friendly picks, inspired by a weekly kids menu (this month: a local school's November menu).
+ * "This week" kid-friendly picks, inspired by a weekly kids menu (this month: a local school's December menu).
  * Only dish ideas are used; every recipe here is written in our own words. Update each week.
  */
 export const WEEKLY = {
-  label: "Week of Nov 23",
+  label: "Week of Dec 7",
   recipeIds: [
-    "teriyaki-tofu-rice",
-    "baked-tofu-quinoa-pulao",
-    "bean-chili-stew",
-    "grilled-cheese-tomato-soup",
-    "tofu-lasagna-soup",
-    "buttery-bean-pasta",
-    "mini-pizza-toast",
-    "veg-quesadilla",
-    "hummus",
-    "veggie-cream-cheese-pinwheel",
-    "white-sauce-pasta",
+    "hidden-veggie-pasta",
+    "tofu-fajitas",
+    "bean-burrito",
+    "veggie-minestrone",
+    "tofu-kimbap",
+    "veggie-alfredo-broccoli",
+    "tomato-tofu-noodle-soup",
+    "lentil-patty-burger",
+    "loaded-potato-bean-bowl",
+    "hidden-carrot-mac-cheese",
+    "banana-overnight-oats",
   ],
 };
