@@ -9,6 +9,7 @@ import {
   checkBoost,
   checkPost,
   checkRecipe,
+  swappedName,
   combinedAllergies,
   dietAllows,
   usesGhee,
@@ -159,4 +160,13 @@ test("a parent's own allergy words block recipes, boosts and community tips", ()
   const tip: CommunityPost = { ...SAMPLE_POSTS[0], title: "Kiwi in the batter", whatAdded: "Kiwi", allergenTags: [] };
   assert.equal(checkPost(tip, [kid({ otherAllergies: ["kiwi"] })]).ok, false);
   assert.equal(checkPost(tip, [kid()]).ok, true);
+});
+
+test("a swapped dish is renamed so a dairy-free kid never sees 'paneer' in the title", () => {
+  const kid = { id: "k", name: "K", age: "1-3", allergies: ["dairy"], diet: "vegetarian" } as unknown as KidProfile;
+  const r = RECIPE_BY_ID["paneer-bhurji"];
+  const s = checkRecipe(r, [kid]);
+  assert.equal(s.status, "swap");
+  assert.equal(swappedName(r, s.swaps), "Tofu bhurji");
+  assert.equal(swappedName(r, []), "Paneer bhurji");
 });
