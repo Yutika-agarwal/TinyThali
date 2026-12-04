@@ -8,12 +8,14 @@ You do the accounts, fees, 2FA and the final Submit tap. Everything else is prep
 - [ ] Dietitian + lawyer reviews done (both stores look hard at kids' food content).
 - [ ] Apple Developer Program ($99/yr) and Google Play Console ($25 once) accounts approved.
 
-## 1. Build the native app (on a Mac with Xcode; Android Studio for Android)
+## 1. Build the native app
+The `ios/` and `android/` projects and all app icons are already generated and committed.
+GitHub builds both on every push to `mvp` (Actions tab): **Build Android app** produces an installable test APK
+and an unsigned store bundle; **Check iOS project builds** compiles the iPhone app without signing.
+
+To upload to the stores you still sign with your own accounts:
 ```
 npm install
-npx cap add ios        # once
-npx cap add android    # once
-npx @capacitor/assets generate   # makes icons + splash from resources/icon.png
 npm run cap:ios        # builds, syncs, opens Xcode
 ```
 In Xcode: select your team, set the bundle id (`app.tinythali.mobile`, change if taken), Product → Archive → Distribute → App Store Connect → TestFlight first, test on a real phone, then submit for review.

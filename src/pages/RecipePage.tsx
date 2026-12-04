@@ -15,7 +15,7 @@ import {
   NutrientBadges,
 } from "../components/ui.tsx";
 import { autoBoosts, badgeSummary, collapseGroups, groupBoosts, boostTextsForStep, displayIngredients } from "../lib/boosts.ts";
-import { combinedAllergies, recipeAllergens, usesGhee } from "../lib/safety.ts";
+import { combinedAllergies, recipeAllergens, swappedName, usesGhee } from "../lib/safety.ts";
 import { useRecipeSession } from "../lib/useRecipeSession.ts";
 import { useApp } from "../state/AppState.tsx";
 import type { Boost, CommunityPost } from "../types.ts";
@@ -164,7 +164,7 @@ export default function RecipePage() {
       <header>
         <div className="flex items-start justify-between gap-2">
           <h1 className="text-3xl font-semibold leading-tight">
-            <span aria-hidden>{recipe.emoji}</span> {recipe.name}
+            <span aria-hidden>{recipe.emoji}</span> {swappedName(recipe, safety.swaps)}
           </h1>
           <SaveHeart recipeId={recipe.id} boostIds={boostIds} postIds={postIds} />
         </div>

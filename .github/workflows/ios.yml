@@ -1,0 +1,26 @@
+name: Check iOS project builds
+
+# Compiles the iPhone app on a Mac runner without signing, to catch errors early.
+# Uploading to the App Store still needs Xcode signed in to your Apple Developer account.
+on:
+  push:
+    branches: [mvp]
+  workflow_dispatch:
+
+jobs:
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - run: pod install
+        working-directory: ios/App
+      - name: Build for the simulator (no signing)
+        working-directory: ios/App
+        run: xcodebuild -workspace App.xcworkspace -scheme App -sdk iphonesimulator -configuration Debug CODE_SIGNING_ALLOWED=NO build | tail -20

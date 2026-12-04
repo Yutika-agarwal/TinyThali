@@ -221,3 +221,22 @@ export function checkPost(post: CommunityPost, kids: KidProfile[]): Check {
   }
   return { ok: true };
 }
+
+/**
+ * The dish name a parent sees once allergen swaps are applied, so a dairy-free kid never sees
+ * "Paneer bhurji" for a dish made with tofu. A swapped ingredient named in the title is renamed;
+ * otherwise the name is kept (the swap note on the recipe explains it).
+ */
+export function swappedName(recipe: Recipe, swaps: AllergenSwap[]): string {
+  let name = recipe.name;
+  for (const s of swaps) {
+    const from = INGREDIENT_BY_ID[s.replace]?.name.split(" (")[0];
+    const to = INGREDIENT_BY_ID[s.with]?.name.split(" (")[0];
+    if (!from || !to) continue;
+    const re = new RegExp(`\\b${from}\\b`, "i");
+    if (re.test(name)) {
+      name = name.replace(re, (m) => (m[0] === m[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to.toLowerCase()));
+    }
+  }
+  return name;
+}

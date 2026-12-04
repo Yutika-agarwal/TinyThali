@@ -11,7 +11,7 @@ import { parseIngredients } from "../lib/voice.ts";
 import { FEATURES } from "../config/features.ts";
 import PhotoScan from "../components/PhotoScan.tsx";
 import { btn, Chip } from "../components/ui.tsx";
-import { checkRecipe, combinedAllergies, dietAllows, otherAllergyHit } from "../lib/safety.ts";
+import { checkRecipe, combinedAllergies, dietAllows, otherAllergyHit, swappedName } from "../lib/safety.ts";
 import { useApp } from "../state/AppState.tsx";
 
 export default function Fridge() {
@@ -99,7 +99,7 @@ export default function Fridge() {
           {tonight.map((r) => (
             <Link key={r.id} to={`/recipe/${r.id}`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-white px-4 py-2 ring-1 ring-black/10">
               <span className="text-2xl" aria-hidden>{r.emoji}</span>
-              <span className="flex-1 font-semibold">{r.name}</span>
+              <span className="flex-1 font-semibold">{swappedName(r, checkRecipe(r, activeKids).swaps)}</span>
               <span className="text-sm text-ink-soft">{r.minutes} min</span>
             </Link>
           ))}

@@ -1,3 +1,4 @@
+import { swappedName } from "../lib/safety.ts";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { INGREDIENT_BY_ID } from "../data/ingredients.ts";
@@ -31,7 +32,7 @@ function RecipeCard({ result }: { result: MatchResult }) {
             {recipe.emoji}
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="text-lg font-semibold leading-tight">{recipe.name}</h3>
+            <h3 className="text-lg font-semibold leading-tight">{swappedName(recipe, safety.swaps)}</h3>
             <p className={missing.length > 0 ? "text-sm text-ink-soft" : "text-sm font-semibold text-spinach"}>{note}</p>
             <p className="mt-0.5 text-xs text-ink-soft">
               {recipe.minutes} min{boostCount > 0 ? ` · ✨ ${boostCount} boosts` : ""}
